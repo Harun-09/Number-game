@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guess The Number Game</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #f4f4f4;
+    }
+    .game-box {
+      max-width: 400px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .message {
+      font-weight: bold;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="game-box">
+      <h2 class="mb-3">🎯 Guess The Number</h2>
+      <p>Guess a number between 1 and 100</p>
+      <input type="number" id="guess" class="form-control mb-2" placeholder="Enter your guess">
+      <button id="submitBtn" class="btn btn-primary w-100">Submit</button>
+      <div class="message" id="message"></div>
+      <p class="mt-3">Attempts Left: <span id="attempts">5</span></p>
+      <button id="restartBtn" class="btn btn-success w-100 mt-2" style="display:none;">Restart Game</button>
+    </div>
+  </div>
+
+  <script>
+    let number = Math.floor(Math.random() * 100 + 1);
+    let attempts = 5;
+
+    const guessInput = document.getElementById("guess");
+    const messageDiv = document.getElementById("message");
+    const attemptsSpan = document.getElementById("attempts");
+    const submitBtn = document.getElementById("submitBtn");
+    const restartBtn = document.getElementById("restartBtn");
+
+    console.log("Random Number:", number); // For testing
+
+    submitBtn.addEventListener("click", function () {
+      const guess = Number(guessInput.value);
+
+      if (!guess || guess < 1 || guess > 100) {
+        messageDiv.textContent = "⚠ Please enter a number between 1 and 100.";
+        messageDiv.style.color = "orange";
+        return;
+      }
+
+      attempts--;
+      attemptsSpan.textContent = attempts;
+
+      if (guess > number) {
+        messageDiv.textContent = `Too high! Try a smaller number.`;
+        messageDiv.style.color = "red";
+      } else if (guess < number) {
+        messageDiv.textContent = `Too low! Try a bigger number.`;
+        messageDiv.style.color = "blue";
+      } else {
+        messageDiv.textContent = `🎉 Correct! You guessed it in ${5 - attempts} attempts!`;
+        messageDiv.style.color = "green";
+        endGame();
+        return;
+      }
+
+      if (attempts === 0) {
+        messageDiv.textContent = `😞 Game Over! The number was ${number}.`;
+        messageDiv.style.color = "black";
+        endGame();
+      }
+    });
+
+    function endGame() {
+      submitBtn.disabled = true;
+      guessInput.disabled = true;
+      restartBtn.style.display = "block";
+    }
+
+    restartBtn.addEventListener("click", function () {
+      number = Math.floor(Math.random() * 100 + 1);
+      attempts = 5;
+      attemptsSpan.textContent = attempts;
+      messageDiv.textContent = "";
+      guessInput.value = "";
+      submitBtn.disabled = false;
+      guessInput.disabled = false;
+      restartBtn.style.display = "none";
+      console.log("New Random Number:", number);
+    });
+  </script>
+</body>
+</html>
